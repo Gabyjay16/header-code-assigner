@@ -20,7 +20,9 @@ class App(tk.Tk):
     def clear(self):
         for w in self.winfo_children(): w.destroy()
     def lab(self,p,t,s=10,c=INK,w="normal",**kw): return tk.Label(p,text=t,bg=p.cget("bg"),fg=c,font=("Segoe UI",s,w),**kw)
-    def entry(self,p,v,**kw): return tk.Entry(p,textvariable=v,bg=PANEL2,fg=INK,insertbackground=INK,relief="flat",bd=0,highlightthickness=1,highlightbackground=LINE,highlightcolor=TEAL,font=("Segoe UI",11),**kw)
+    def entry(self,p,v,**kw):
+        font=kw.pop("font",("Segoe UI",11))
+        return tk.Entry(p,textvariable=v,bg=PANEL2,fg=INK,insertbackground=INK,relief="flat",bd=0,highlightthickness=1,highlightbackground=LINE,highlightcolor=TEAL,font=font,**kw)
     def card(self,p,**kw): return tk.Frame(p,bg=PANEL,highlightbackground=LINE,highlightthickness=1,**kw)
     def setup(self):
         self.clear(); shell=tk.Frame(self,bg=BG); shell.pack(fill="both",expand=True,padx=70,pady=38)
@@ -204,6 +206,7 @@ class App(tk.Tk):
         if self.rows:self.save()
         self.destroy()
 if __name__=="__main__": App().mainloop()
+
 
 
 
