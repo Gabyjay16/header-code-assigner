@@ -1,0 +1,4 @@
+﻿openpyxl>=3.1,<4
+pyttsx3>=2.90
+SpeechRecognition>=3.10
+PyAudio>=0.2.14
